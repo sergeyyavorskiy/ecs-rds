@@ -19,7 +19,7 @@ WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'api_app') \gexec
 -- Explicitly remove elevated role attributes if api_app already existed.
 -- Safely quote the password before executing ALTER ROLE.
 SELECT format(
-    'ALTER ROLE api_app WITH LOGIN NOINHERIT NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD %L',
+    'ALTER ROLE api_app WITH LOGIN NOINHERIT NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD %L',
     :'app_db_password'
 ) \gexec
 
